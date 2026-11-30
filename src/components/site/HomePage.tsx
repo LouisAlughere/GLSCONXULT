@@ -15,12 +15,11 @@ import {
 } from "@/data/content";
 import { Header, WhatsAppButton } from "./Header";
 import { SiteFooter } from "./Footer";
-import { BookingDialog } from "./BookingDialog";
+import { calPopupProps } from "./CalEmbed";
 import { ContactForm, FlightForm } from "./forms";
 import { SectionIntro, EmailLink } from "./ui";
 
 export function HomePage() {
-  const [booking, setBooking] = useState(false);
   const [service, setService] = useState("Study Abroad Admissions");
   const [visaStep, setVisaStep] = useState(0);
   const [story, setStory] = useState(0);
@@ -86,7 +85,7 @@ export function HomePage() {
 
   return (
     <div className="pb-24">
-      <Header onBook={() => setBooking(true)} />
+      <Header />
       <main>
         <section id="home">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-12 lg:py-20">
@@ -95,7 +94,7 @@ export function HomePage() {
                 Study Abroad, scholarships, admission and relocation services.
               </h1>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => setBooking(true)} className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-ink">
+                <button type="button" {...calPopupProps} className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand px-6 font-semibold text-ink">
                   Book a consultation
                 </button>
                 <EmailLink className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-card px-6 font-semibold text-ink">
@@ -328,7 +327,7 @@ export function HomePage() {
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={() => setBooking(true)} className="mt-8 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-semibold text-paper">
+              <button type="button" {...calPopupProps} className="mt-8 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-semibold text-paper">
                 Book counselling
               </button>
             </div>
@@ -560,7 +559,6 @@ export function HomePage() {
       <SiteFooter />
 
       <WhatsAppButton />
-      <BookingDialog open={booking} onClose={() => setBooking(false)} />
     </div>
   );
 }

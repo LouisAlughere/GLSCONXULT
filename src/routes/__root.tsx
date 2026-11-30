@@ -3,6 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { CONTENT_SECURITY_POLICY } from "@/lib/security-policy";
+import { CalEmbed } from "@/components/site/CalEmbed";
 
 const APP_NAME = "GLSCONXULT — Global Study Consultancy";
 
@@ -43,6 +44,7 @@ export const Route = createRootRoute({
       <body>
         <PreviewHostBridge />
         <AuthProvider>
+          <CalEmbed />
           <Outlet />
         </AuthProvider>
         <Scripts />

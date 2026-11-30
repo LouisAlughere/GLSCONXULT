@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown, Mail } from "lucide-react";
 import { MOBILE_NAV, PRIMARY_NAV, PHONE_DISPLAY, WHATSAPP_URL, type NavLink } from "@/data/content";
 import { EmailLink } from "./ui";
+import { calPopupProps } from "./CalEmbed";
 
-export function Header({ onBook }: { onBook: () => void }) {
+export function Header() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServices, setMobileServices] = useState(true);
@@ -31,7 +32,7 @@ export function Header({ onBook }: { onBook: () => void }) {
       <div className="bg-ink text-paper">
         <p className="mx-auto max-w-6xl px-4 py-2 text-center text-sm">
           September 2027 intake files are open.{" "}
-          <button type="button" onClick={onBook} className="font-semibold text-brand underline-offset-2 hover:underline">
+          <button type="button" {...calPopupProps} className="font-semibold text-brand underline-offset-2 hover:underline">
             Book a strategy session
           </button>
         </p>
@@ -111,7 +112,7 @@ export function Header({ onBook }: { onBook: () => void }) {
           </EmailLink>
           <button
             type="button"
-            onClick={onBook}
+            {...calPopupProps}
             className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-sm font-semibold text-ink"
           >
             Book
