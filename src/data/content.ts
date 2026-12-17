@@ -145,8 +145,7 @@ export const DESTINATIONS = [
     name: "Ireland",
     flag: "https://flagcdn.com/w80/ie.png",
     city: "Dublin, Cork, Galway",
-    image:
-      "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=1400&q=80",
+    image: "/ireland.jpg",
     note: "English-speaking EU campus life and a compact set of visa documents.",
   },
   {
